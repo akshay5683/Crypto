@@ -1,20 +1,13 @@
 import { create } from 'zustand';
 
 // Theme store
-export const useThemeStore = create(
-  persist(
-    (set) => ({
-      theme: 'dark',
-      toggleTheme: () => set((state) => ({ 
-        theme: state.theme === 'dark' ? 'light' : 'dark' 
-      })),
-      setTheme: (theme) => set({ theme }),
-    }),
-    {
-      name: 'theme-storage',
-    }
-  )
-);
+export const useThemeStore = create((set) => ({
+  theme: 'dark',
+  toggleTheme: () => set((state) => ({ 
+    theme: state.theme === 'dark' ? 'light' : 'dark' 
+  })),
+  setTheme: (theme) => set({ theme }),
+}));
 
 // Auth store
 export const useAuthStore = create(
