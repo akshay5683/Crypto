@@ -61,7 +61,7 @@ export default function ChartsPage() {
     // Create chart
     const chart = createChart(chartContainerRef.current, {
       width: chartContainerRef.current.clientWidth,
-      height: 500,
+      height: 600,
       layout: {
         backgroundColor: 'transparent',
         textColor: '#d1d5db',
