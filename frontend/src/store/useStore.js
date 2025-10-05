@@ -49,13 +49,13 @@ export const useMarketStore = create((set, get) => ({
   })),
 }));
 
-// Navigation store
+// Navigation store (can be used for mobile menu, modals, etc.)
 export const useNavigationStore = create((set) => ({
-  sidebarOpen: true,
-  toggleSidebar: () => set((state) => ({ 
-    sidebarOpen: !state.sidebarOpen 
+  mobileMenuOpen: false,
+  toggleMobileMenu: () => set((state) => ({ 
+    mobileMenuOpen: !state.mobileMenuOpen 
   })),
-  setSidebarOpen: (open) => set({ sidebarOpen: open }),
+  setMobileMenuOpen: (open) => set({ mobileMenuOpen: open }),
 }));
 
 // Chart store
