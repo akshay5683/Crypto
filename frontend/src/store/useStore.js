@@ -10,28 +10,21 @@ export const useThemeStore = create((set) => ({
 }));
 
 // Auth store
-export const useAuthStore = create(
-  persist(
-    (set, get) => ({
-      user: null,
-      isAuthenticated: false,
-      login: (userData) => set({ 
-        user: userData, 
-        isAuthenticated: true 
-      }),
-      logout: () => set({ 
-        user: null, 
-        isAuthenticated: false 
-      }),
-      updateUser: (updates) => set((state) => ({
-        user: state.user ? { ...state.user, ...updates } : null
-      })),
-    }),
-    {
-      name: 'auth-storage',
-    }
-  )
-);
+export const useAuthStore = create((set, get) => ({
+  user: null,
+  isAuthenticated: false,
+  login: (userData) => set({ 
+    user: userData, 
+    isAuthenticated: true 
+  }),
+  logout: () => set({ 
+    user: null, 
+    isAuthenticated: false 
+  }),
+  updateUser: (updates) => set((state) => ({
+    user: state.user ? { ...state.user, ...updates } : null
+  })),
+}));
 
 // Market data store
 export const useMarketStore = create((set, get) => ({
