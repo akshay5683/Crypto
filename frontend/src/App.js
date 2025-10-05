@@ -1,51 +1,143 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
+import React from "react";
+import "./App.css";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { useAuthStore } from './store/useStore';
+import Layout from './components/Layout/Layout';
+import HomePage from './pages/HomePage';
+import MarketsPage from './pages/MarketsPage';
+import ChartsPage from './pages/ChartsPage';
+import IdeasPage from './pages/IdeasPage';
+import ToolsPage from './pages/ToolsPage';
+import PricingPage from './pages/PricingPage';
+import LoginPage from './pages/LoginPage';
+import { Toaster } from './components/ui/toaster';
 
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+// Protected Route wrapper
+function ProtectedRoute({ children }) {
+  const { isAuthenticated } = useAuthStore();
+  return isAuthenticated ? children : <Navigate to="/login" />;
+}
 
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+// Public Route wrapper (redirect to home if authenticated)
+function PublicRoute({ children }) {
+  const { isAuthenticated } = useAuthStore();
+  return !isAuthenticated ? children : <Navigate to="/" />;
+}
 
 function App() {
   return (
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
+          {/* Public Routes */}
+          <Route 
+            path="/login" 
+            element={
+              <PublicRoute>
+                <LoginPage />
+              </PublicRoute>
+            } 
+          />
+          <Route 
+            path="/register" 
+            element={
+              <PublicRoute>
+                <LoginPage />
+              </PublicRoute>
+            } 
+          />
+
+          {/* Protected Routes with Layout */}
+          <Route path="/" element={
+            <Layout>
+              <HomePage />
+            </Layout>
+          } />
+          
+          <Route path="/markets" element={
+            <Layout>
+              <MarketsPage />
+            </Layout>
+          } />
+          
+          <Route path="/charts" element={
+            <Layout>
+              <ChartsPage />
+            </Layout>
+          } />
+          
+          <Route path="/ideas" element={
+            <Layout>
+              <IdeasPage />
+            </Layout>
+          } />
+          
+          <Route path="/ideas/:id" element={
+            <Layout>
+              <IdeasPage />
+            </Layout>
+          } />
+          
+          <Route path="/tools" element={
+            <Layout>
+              <ToolsPage />
+            </Layout>
+          } />
+          
+          <Route path="/pricing" element={
+            <Layout>
+              <PricingPage />
+            </Layout>
+          } />
+          
+          <Route path="/news" element={
+            <Layout>
+              <div className="p-6">
+                <h1 className="text-3xl font-bold mb-4">Market News</h1>
+                <p className="text-muted-foreground">Coming soon...</p>
+              </div>
+            </Layout>
+          } />
+          
+          <Route path="/watchlist" element={
+            <Layout>
+              <div className="p-6">
+                <h1 className="text-3xl font-bold mb-4">My Watchlist</h1>
+                <p className="text-muted-foreground">Coming soon...</p>
+              </div>
+            </Layout>
+          } />
+          
+          <Route path="/settings" element={
+            <Layout>
+              <div className="p-6">
+                <h1 className="text-3xl font-bold mb-4">Settings</h1>
+                <p className="text-muted-foreground">Coming soon...</p>
+              </div>
+            </Layout>
+          } />
+          
+          <Route path="/profile" element={
+            <Layout>
+              <div className="p-6">
+                <h1 className="text-3xl font-bold mb-4">Profile</h1>
+                <p className="text-muted-foreground">Coming soon...</p>
+              </div>
+            </Layout>
+          } />
+
+          {/* Catch all route */}
+          <Route path="*" element={
+            <Layout>
+              <div className="p-6 text-center">
+                <h1 className="text-3xl font-bold mb-4">404 - Page Not Found</h1>
+                <p className="text-muted-foreground">The page you're looking for doesn't exist.</p>
+              </div>
+            </Layout>
+          } />
         </Routes>
+        
+        <Toaster />
       </BrowserRouter>
     </div>
   );
