@@ -166,14 +166,14 @@ export default function ChartsPage() {
   };
 
   return (
-    <div className="h-screen flex flex-col">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <div className="p-4 border-b border-border bg-background">
-        <div className="flex items-center justify-between">
+      <div className="p-6 border-b border-border bg-background">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between space-y-4 lg:space-y-0">
           {/* Symbol Info */}
-          <div className="flex items-center space-x-4">
+          <div className="flex flex-col sm:flex-row sm:items-center space-y-4 sm:space-y-0 sm:space-x-4">
             <Select value={selectedSymbol} onValueChange={setSelectedSymbol}>
-              <SelectTrigger className="w-40">
+              <SelectTrigger className="w-full sm:w-40">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -186,7 +186,7 @@ export default function ChartsPage() {
             </Select>
             
             <div className="flex items-center space-x-2">
-              <span className="text-2xl font-bold font-mono">
+              <span className="text-xl sm:text-2xl font-bold font-mono">
                 ${currentAsset.price.toLocaleString()}
               </span>
               <div className={cn(
@@ -201,16 +201,16 @@ export default function ChartsPage() {
           </div>
 
           {/* Chart Controls */}
-          <div className="flex items-center space-x-4">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center space-y-4 lg:space-y-0 lg:space-x-4">
             {/* Timeframes */}
-            <div className="flex items-center space-x-1 bg-muted rounded-lg p-1">
+            <div className="flex items-center space-x-1 bg-muted rounded-lg p-1 overflow-x-auto">
               {timeframes.map((tf) => (
                 <Button
                   key={tf.id}
                   variant={timeframe === tf.id ? "default" : "ghost"}
                   size="sm"
                   onClick={() => setTimeframe(tf.id)}
-                  className="h-7 px-3"
+                  className="h-7 px-3 whitespace-nowrap"
                 >
                   {tf.label}
                 </Button>
@@ -234,50 +234,43 @@ export default function ChartsPage() {
                 );
               })}
             </div>
-
-            <Separator orientation="vertical" className="h-6" />
-
-            {/* Indicators */}
-            <div className="flex items-center space-x-2">
-              <span className="text-sm text-muted-foreground">Indicators:</span>
-              {indicators.map((indicator) => (
-                <Button
-                  key={indicator.id}
-                  variant={activeIndicators.includes(indicator.id) ? "default" : "outline"}
-                  size="sm"
-                  onClick={() => toggleIndicator(indicator.id)}
-                  className="h-7"
-                >
-                  {indicator.label}
-                </Button>
-              ))}
-            </div>
-
-            <Button variant="outline" size="sm">
-              <Plus className="w-4 h-4 mr-2" />
-              Add Study
-            </Button>
-
-            <Button variant="outline" size="sm">
-              <Settings className="w-4 h-4" />
-            </Button>
           </div>
+        </div>
+
+        {/* Indicators Row */}
+        <div className="flex flex-wrap items-center gap-2 mt-4 pt-4 border-t border-border">
+          <span className="text-sm text-muted-foreground">Indicators:</span>
+          {indicators.map((indicator) => (
+            <Button
+              key={indicator.id}
+              variant={activeIndicators.includes(indicator.id) ? "default" : "outline"}
+              size="sm"
+              onClick={() => toggleIndicator(indicator.id)}
+              className="h-7"
+            >
+              {indicator.label}
+            </Button>
+          ))}
+          <Button variant="outline" size="sm">
+            <Plus className="w-4 h-4 mr-2" />
+            Add Study
+          </Button>
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 flex">
+      <div className="flex flex-col xl:flex-row">
         {/* Chart Container */}
-        <div className="flex-1 p-4">
-          <Card className="h-full">
-            <CardContent className="p-4 h-full">
-              <div ref={chartContainerRef} className="w-full h-full" />
+        <div className="flex-1 p-6">
+          <Card>
+            <CardContent className="p-6">
+              <div ref={chartContainerRef} className="w-full h-[600px]" />
             </CardContent>
           </Card>
         </div>
 
         {/* Sidebar */}
-        <div className="w-80 border-l border-border bg-muted/30 p-4 space-y-4">
+        <div className="xl:w-80 border-t xl:border-t-0 xl:border-l border-border p-6 space-y-6">
           {/* Asset Details */}
           <Card>
             <CardHeader className="pb-3">
