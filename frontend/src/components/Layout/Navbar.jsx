@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { useThemeStore, useAuthStore, useNavigationStore } from '../../store/useStore';
+import { Link, useLocation } from 'react-router-dom';
+import { useThemeStore, useAuthStore } from '../../store/useStore';
 import { cn } from '../../lib/utils';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
@@ -20,8 +20,27 @@ import {
   LogOut,
   CreditCard,
   Bell,
-  Menu
+  Menu,
+  TrendingUp,
+  Home,
+  BarChart3,
+  PenTool,
+  Calculator,
+  Newspaper,
+  Star,
+  Settings,
+  X
 } from 'lucide-react';
+
+const navigation = [
+  { name: 'Home', href: '/', icon: Home },
+  { name: 'Markets', href: '/markets', icon: TrendingUp },
+  { name: 'Charts', href: '/charts', icon: BarChart3 },
+  { name: 'Ideas', href: '/ideas', icon: PenTool },
+  { name: 'Tools', href: '/tools', icon: Calculator },
+  { name: 'News', href: '/news', icon: Newspaper },
+  { name: 'Watchlist', href: '/watchlist', icon: Star },
+];
 
 export default function Navbar() {
   const { theme, toggleTheme } = useThemeStore();
